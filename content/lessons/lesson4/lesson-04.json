@@ -1,0 +1,42 @@
+{
+  "id": "lesson-04",
+  "number": 4,
+  "type": "writing",
+  "register": "formal",
+  "language": "pt-PT",
+  "caricature": "lesson-04-caricature.png",
+  "title": {
+    "pt": "Como se chama? De onde é?",
+    "en": "What is your name? Where are you from?"
+  },
+  "question": {
+    "pt": "Como se chama? De onde é?",
+    "en": "What is your name? Where are you from?"
+  },
+  "usefulWords": [
+    { "pt": "bom dia", "en": "good morning" },
+    { "pt": "chamo-me …", "en": "my name is …" },
+    { "pt": "sou de Lisboa / sou do Porto", "en": "I am from Lisbon / Porto" },
+    { "pt": "muito prazer", "en": "pleased to meet you" },
+    { "pt": "e", "en": "and" },
+    { "pt": "também", "en": "also" },
+    { "pt": "e o senhor? / e a senhora?", "en": "and you?" }
+  ],
+  "sentenceStarters": ["Bom dia.", "Chamo-me…", "Sou de…"],
+  "writingLines": 10,
+  "example": {
+    "pt": "Bom dia. Chamo-me Ana Reis e sou de Braga. Muito prazer. E o senhor, como se chama?",
+    "en": "Good morning. My name is Ana Reis and I am from Braga. Pleased to meet you. And you, sir, what is your name?"
+  },
+  "checklist": [
+    "3 to 5 sentences",
+    "I used e to join two ideas"
+  ],
+  "readAloud": {
+    "times": 3
+  },
+  "cheer": {
+    "pt": "Cada frase conta.",
+    "en": "Every sentence counts."
+  }
+}

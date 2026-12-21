@@ -1,0 +1,41 @@
+{
+  "id": "lesson-05",
+  "number": 5,
+  "type": "mission",
+  "register": "formal",
+  "language": "pt-PT",
+  "caricature": "lesson-05-caricature.png",
+  "location": "Porto",
+  "title": {
+    "pt": "Um café no Porto",
+    "en": "A café in Porto"
+  },
+  "intro": [
+    "Today you go to a café in Porto and try to order a coffee.",
+    "The goal is not to get it right. The goal is to try."
+  ],
+  "imagine": {
+    "prompt": [
+      "Close your eyes for a minute.",
+      "See the café. The door, the counter, the smell of coffee. Someone behind the counter looks at you and smiles. You walk up."
+    ]
+  },
+  "rehearse": {
+    "steps": [
+      "Say each sentence silently in your head, with your mouth closed.",
+      "Then say it aloud once."
+    ],
+    "whatIfText": "Now imagine the answer. Imagine the person says something fast, or something you don't know. What do you do? You smile. You say:",
+    "rescue": { "pt": "Mais devagar, se faz favor.", "en": "More slowly, please." }
+  },
+  "go": "Find a café. Walk in. Try.",
+  "reassurance": [
+    "That is OK.",
+    "You may forget a word. You may not understand the answer. You may point at the pastry and smile.",
+    "All of this counts. You went in, and you tried."
+  ],
+  "closing": {
+    "pt": "Tente outra vez.",
+    "en": "Try again."
+  }
+}

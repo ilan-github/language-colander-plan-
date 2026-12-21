@@ -1,0 +1,41 @@
+{
+  "id": "lesson-03",
+  "number": 3,
+  "type": "reading",
+  "register": "formal",
+  "language": "pt-PT",
+  "caricature": "lesson-03-caricature.png",
+  "title": {
+    "pt": "Leia em voz alta",
+    "en": "Read it aloud"
+  },
+  "mission": "Read all the parts aloud, slowly. Then read the dialogue again at normal speed, without stopping.",
+  "lines": [
+    { "id": "l1", "speaker": "Rui Silva", "pt": "Bom dia. Chamo-me Rui Silva. E a senhora, como se chama?", "en": "Good morning. My name is Rui Silva. And you, madam, what is your name?" },
+    { "id": "l2", "speaker": "Inês Costa", "pt": "Chamo-me Inês Costa. Muito prazer.", "en": "My name is Inês Costa. Pleased to meet you." },
+    { "id": "l3", "speaker": "Rui Silva", "pt": "A senhora é de Lisboa?", "en": "Are you from Lisbon?" },
+    { "id": "l4", "speaker": "Inês Costa", "pt": "Não, sou do Porto. E o senhor?", "en": "No, I am from Porto. And you, sir?" },
+    { "id": "l5", "speaker": "Rui Silva", "pt": "Sou de Lisboa.", "en": "I am from Lisbon." },
+    { "id": "l6", "speaker": "Empregada", "pt": "Bom dia.", "en": "Good morning." },
+    { "id": "l7", "speaker": "Rui Silva", "pt": "Queria um café, se faz favor.", "en": "I'd like a coffee, please." },
+    { "id": "l8", "speaker": "Inês Costa", "pt": "Queria um pastel de nata, se faz favor.", "en": "I'd like a custard tart, please." },
+    { "id": "l9", "speaker": "Empregada", "pt": "Mais alguma coisa?", "en": "Anything else?" },
+    { "id": "l10", "speaker": "Rui Silva", "pt": "Não. Quanto é?", "en": "No. How much is it?" },
+    { "id": "l11", "speaker": "Empregada", "pt": "São dois euros e cinquenta.", "en": "It's two euros fifty." },
+    { "id": "l12", "speaker": "Rui Silva", "pt": "Tenha um bom dia.", "en": "Have a good day." }
+  ],
+  "notes": [
+    {
+      "id": "n1",
+      "en": "**nh** in *senhora* sounds like \"ny\" in \"canyon\". **ão** in *São* is a nasal sound."
+    },
+    {
+      "id": "n2",
+      "en": "Unstressed vowels are weak: *Porto* ≈ \"PORtu\", *Lisboa* ≈ \"lizh-BOH-a\"."
+    },
+    {
+      "id": "n3",
+      "en": "**s** before a consonant or at the end of a word sounds like \"sh\": *Costa* ≈ \"KOSH-ta\", *mais*, *dois*, *euros*."
+    }
+  ]
+}

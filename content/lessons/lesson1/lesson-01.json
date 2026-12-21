@@ -1,0 +1,123 @@
+{
+  "id": "lesson-01",
+  "number": 1,
+  "register": "formal",
+  "language": "pt-PT",
+  "caricature": "lesson-01-caricature.png",
+  "title": {
+    "pt": "Muito prazer",
+    "en": "Pleased to meet you"
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "Rui Silva",
+      "pt": "Bom dia. Chamo-me Rui Silva. E a senhora, como se chama?",
+      "en": "Good morning. My name is Rui Silva. And you, madam, what is your name?",
+      "literal": "Good day. (I) call-myself Rui Silva. And the lady, how call-yourself?",
+      "noteIds": ["n1"],
+      "audio": null,
+      "words": [
+        { "text": "Bom", "start": null, "end": null },
+        { "text": "dia.", "start": null, "end": null },
+        { "text": "Chamo-me", "start": null, "end": null },
+        { "text": "Rui", "start": null, "end": null },
+        { "text": "Silva.", "start": null, "end": null },
+        { "text": "E", "start": null, "end": null },
+        { "text": "a", "start": null, "end": null },
+        { "text": "senhora,", "start": null, "end": null },
+        { "text": "como", "start": null, "end": null },
+        { "text": "se", "start": null, "end": null },
+        { "text": "chama?", "start": null, "end": null }
+      ]
+    },
+    {
+      "id": "l2",
+      "speaker": "Inês Costa",
+      "pt": "Chamo-me Inês Costa. Muito prazer.",
+      "en": "My name is Inês Costa. Pleased to meet you.",
+      "literal": "(I) call-myself Inês Costa. Much pleasure.",
+      "noteIds": ["n2"],
+      "audio": null,
+      "words": [
+        { "text": "Chamo-me", "start": null, "end": null },
+        { "text": "Inês", "start": null, "end": null },
+        { "text": "Costa.", "start": null, "end": null },
+        { "text": "Muito", "start": null, "end": null },
+        { "text": "prazer.", "start": null, "end": null }
+      ]
+    },
+    {
+      "id": "l3",
+      "speaker": "Rui Silva",
+      "pt": "A senhora é de Lisboa?",
+      "en": "Are you from Lisbon?",
+      "literal": "The lady is from Lisbon?",
+      "noteIds": [],
+      "audio": null,
+      "words": [
+        { "text": "A", "start": null, "end": null },
+        { "text": "senhora", "start": null, "end": null },
+        { "text": "é", "start": null, "end": null },
+        { "text": "de", "start": null, "end": null },
+        { "text": "Lisboa?", "start": null, "end": null }
+      ]
+    },
+    {
+      "id": "l4",
+      "speaker": "Inês Costa",
+      "pt": "Não, sou do Porto. E o senhor?",
+      "en": "No, I am from Porto. And you, sir?",
+      "literal": "No, (I) am from-the Porto. And the gentleman?",
+      "noteIds": ["n3"],
+      "audio": null,
+      "words": [
+        { "text": "Não,", "start": null, "end": null },
+        { "text": "sou", "start": null, "end": null },
+        { "text": "do", "start": null, "end": null },
+        { "text": "Porto.", "start": null, "end": null },
+        { "text": "E", "start": null, "end": null },
+        { "text": "o", "start": null, "end": null },
+        { "text": "senhor?", "start": null, "end": null }
+      ]
+    },
+    {
+      "id": "l5",
+      "speaker": "Rui Silva",
+      "pt": "Sou de Lisboa. Tenha um bom dia.",
+      "en": "I am from Lisbon. Have a good day.",
+      "literal": "(I) am from Lisbon. Have a good day.",
+      "noteIds": [],
+      "audio": null,
+      "words": [
+        { "text": "Sou", "start": null, "end": null },
+        { "text": "de", "start": null, "end": null },
+        { "text": "Lisboa.", "start": null, "end": null },
+        { "text": "Tenha", "start": null, "end": null },
+        { "text": "um", "start": null, "end": null },
+        { "text": "bom", "start": null, "end": null },
+        { "text": "dia.", "start": null, "end": null }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "id": "n1",
+      "en": "In formal speech, **o senhor** (man) and **a senhora** (woman) replace *tu*, and the verb goes in the third person: **é** (not *és*), **se chama** (not *te chamas*)."
+    },
+    {
+      "id": "n2",
+      "en": "**Bom dia** is used until lunchtime, and **muito prazer** is the polite reply when you meet someone."
+    },
+    {
+      "id": "n3",
+      "en": "**de + o = do**: Porto takes the article (**do Porto**), but Lisboa does not (**de Lisboa**)."
+    }
+  ],
+  "vocabulary": [
+    { "pt": "bom dia", "en": "good morning" },
+    { "pt": "o senhor / a senhora", "en": "sir / madam" },
+    { "pt": "muito prazer", "en": "pleased to meet you" },
+    { "pt": "tenha um bom dia", "en": "have a good day" }
+  ]
+}

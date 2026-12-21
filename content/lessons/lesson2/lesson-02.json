@@ -1,0 +1,113 @@
+{
+  "id": "lesson-02",
+  "number": 2,
+  "register": "formal",
+  "language": "pt-PT",
+  "caricature": "lesson-02-caricature.png",
+  "title": {
+    "pt": "Queria um café",
+    "en": "I'd like a coffee"
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "Empregada",
+      "pt": "Bom dia.",
+      "en": "Good morning.",
+      "literal": "Good day.",
+      "noteIds": [],
+      "audio": null,
+      "words": [
+        { "text": "Bom", "start": null, "end": null },
+        { "text": "dia.", "start": null, "end": null }
+      ]
+    },
+    {
+      "id": "l2",
+      "speaker": "Inês Costa",
+      "pt": "Bom dia. Queria um café, se faz favor.",
+      "en": "Good morning. I'd like a coffee, please.",
+      "literal": "Good day. (I) would-like a coffee, if (it) does favour.",
+      "noteIds": ["n1", "n2"],
+      "audio": null,
+      "words": [
+        { "text": "Bom", "start": null, "end": null },
+        { "text": "dia.", "start": null, "end": null },
+        { "text": "Queria", "start": null, "end": null },
+        { "text": "um", "start": null, "end": null },
+        { "text": "café,", "start": null, "end": null },
+        { "text": "se", "start": null, "end": null },
+        { "text": "faz", "start": null, "end": null },
+        { "text": "favor.", "start": null, "end": null }
+      ]
+    },
+    {
+      "id": "l3",
+      "speaker": "Empregada",
+      "pt": "Mais alguma coisa?",
+      "en": "Anything else?",
+      "literal": "More some thing?",
+      "noteIds": [],
+      "audio": null,
+      "words": [
+        { "text": "Mais", "start": null, "end": null },
+        { "text": "alguma", "start": null, "end": null },
+        { "text": "coisa?", "start": null, "end": null }
+      ]
+    },
+    {
+      "id": "l4",
+      "speaker": "Inês Costa",
+      "pt": "Sim, um pastel de nata. Quanto é?",
+      "en": "Yes, a custard tart. How much is it?",
+      "literal": "Yes, a pastry of cream. How-much is?",
+      "noteIds": [],
+      "audio": null,
+      "words": [
+        { "text": "Sim,", "start": null, "end": null },
+        { "text": "um", "start": null, "end": null },
+        { "text": "pastel", "start": null, "end": null },
+        { "text": "de", "start": null, "end": null },
+        { "text": "nata.", "start": null, "end": null },
+        { "text": "Quanto", "start": null, "end": null },
+        { "text": "é?", "start": null, "end": null }
+      ]
+    },
+    {
+      "id": "l5",
+      "speaker": "Empregada",
+      "pt": "São dois euros e cinquenta.",
+      "en": "It's two euros fifty.",
+      "literal": "(They) are two euros and fifty.",
+      "noteIds": ["n3"],
+      "audio": null,
+      "words": [
+        { "text": "São", "start": null, "end": null },
+        { "text": "dois", "start": null, "end": null },
+        { "text": "euros", "start": null, "end": null },
+        { "text": "e", "start": null, "end": null },
+        { "text": "cinquenta.", "start": null, "end": null }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "id": "n1",
+      "en": "**Queria** (lit. \"I was wanting\") is the polite way to ask for something. It sounds softer than **quero** (\"I want\")."
+    },
+    {
+      "id": "n2",
+      "en": "**Se faz favor** (lit. \"if it does favour\") means \"please\"."
+    },
+    {
+      "id": "n3",
+      "en": "Use **é** for one euro and **são** for more than one: **é um euro**, **são dois euros**."
+    }
+  ],
+  "vocabulary": [
+    { "pt": "queria", "en": "I would like" },
+    { "pt": "se faz favor", "en": "please" },
+    { "pt": "pastel de nata", "en": "custard tart" },
+    { "pt": "quanto é?", "en": "how much is it?" }
+  ]
+}

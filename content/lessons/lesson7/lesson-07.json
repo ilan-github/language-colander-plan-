@@ -1,0 +1,34 @@
+{
+  "id": "lesson-07",
+  "number": 7,
+  "type": "review",
+  "register": "formal",
+  "language": "pt-PT",
+  "caricature": "lesson-07-caricature.png",
+  "title": {
+    "pt": "Revisão",
+    "en": "Review"
+  },
+  "intro": [
+    "Today there is no new Portuguese. Today you look back."
+  ],
+  "lookBack": [
+    "Think about this week.",
+    "You met Rui, Inês and the waitress. You read their words aloud. You went into a café. You went into a shop.",
+    "Some of it went well. Some of it didn't. Both count."
+  ],
+  "pickOne": [
+    "Choose just one thing for today:",
+    "Listen to lesson 1 or lesson 2 again and say it along with the voice.",
+    "Or read lesson 3 aloud, once, slowly."
+  ],
+  "imagineAgain": [
+    "Close your eyes for a minute.",
+    "Think of the café or the shop. This time, see yourself walking in a little more calmly. Hear yourself say one sentence, even a small one.",
+    "It won't be perfect. It doesn't have to be."
+  ],
+  "closing": {
+    "pt": "Tente outra vez.",
+    "en": "Try again."
+  }
+}
