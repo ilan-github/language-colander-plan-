@@ -86,7 +86,7 @@
 <tr>
 <td>9</td>
 <td>CI</td>
-<td>⬜ Not started</td>
+<td>🔄 Workflow written, waiting for the first green run on GitHub</td>
 <td>45 min</td>
 </tr>
 <tr>
@@ -159,9 +159,11 @@
 <li>The <code>web</code> service is in <a href="../../docker-compose.yml">docker-compose.yml</a>, on <code>127.0.0.1:5173</code>. Open it as <code>localhost</code>, because the API's CORS setting allows only <code>http://localhost:5173</code>.</li>
 <li>Check: open <code>http://localhost:5173/#/lessons/lesson-01</code> and see the five lines of Lesson 1.</li>
 </ul>
-<h3>9. CI ⬜</h3>
+<h3>9. CI 🔄</h3>
 <ul>
-<li>GitHub Actions with ruff, pytest against a Postgres service, and the frontend typecheck and build.</li>
+<li><a href="../../.github/workflows/ci.yml">ci.yml</a> runs on every push and pull request. Backend job: Postgres 16 service, app role created with the same <a href="../../backend/docker/initdb/01-app-role.sh">01-app-role.sh</a>, <code>alembic upgrade head</code>, <code>ruff check .</code>, then pytest. Frontend job: <code>npm ci</code> and <code>npm run build</code> (typecheck and build).</li>
+<li>The database tests skip themselves when no database is configured, so the backend job fails if any test is skipped.</li>
+<li>Checked locally: the same backend steps against an empty Postgres gave 45 passed, 0 skipped.</li>
 <li>Done when: a push runs green.</li>
 </ul>
 <h3>10. First deploy ⬜</h3>

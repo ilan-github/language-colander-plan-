@@ -1,0 +1,98 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      # Same roles as docker-compose.yml: the owner runs migrations, the app role runs the API.
+      POSTGRES_DB: colander
+      POSTGRES_USER: colander_owner
+      POSTGRES_PASSWORD: ci-owner-password
+      APP_DB_USER: colander_app
+      APP_DB_PASSWORD: ci-app-password
+      DATABASE_URL: postgresql+psycopg://colander_app:ci-app-password@localhost:5432/colander
+      MIGRATION_DATABASE_URL: postgresql+psycopg://colander_owner:ci-owner-password@localhost:5432/colander
+      CONTENT_DIR: ${{ github.workspace }}/content
+      PGHOST: localhost
+      PGPASSWORD: ci-owner-password
+    services:
+      db:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: colander
+          POSTGRES_USER: colander_owner
+          POSTGRES_PASSWORD: ci-owner-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U colander_owner -d colander"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+
+      - run: pip install -r requirements-dev.txt
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Create the app role
+        run: sh docker/initdb/01-app-role.sh
+
+      - name: Run migrations
+        run: alembic upgrade head
+        env:
+          PYTHONPATH: .
+
+      - name: Test
+        run: |
+          set -o pipefail
+          pytest -ra | tee pytest.log
+          # Database tests skip themselves when no database is configured.
+          # In CI that would hide a broken setup, so treat any skip as a failure.
+          if grep -qE '^SKIPPED|[0-9]+ skipped' pytest.log; then
+            echo "::error::Some tests were skipped"
+            exit 1
+          fi
+
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - run: npm ci
+
+      - name: Typecheck and build
+        run: npm run build
