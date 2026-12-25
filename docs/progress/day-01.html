@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 1 progress</title>
+<style>
+  body { font-family: Georgia, "Times New Roman", serif; max-width: 900px; margin: 1.5rem auto; padding: 0 1rem; color: #222; line-height: 1.5; background: #fdfaf4; }
+  h1 { margin-bottom: .2rem; }
+  h2 { border-bottom: 2px solid #b8472f; padding-bottom: .2rem; margin-top: 2rem; color: #7a2a1a; }
+  h3 { color: #7a2a1a; }
+  a { color: #b8472f; }
+  table { border-collapse: collapse; width: 100%; margin: .6rem 0; font-size: .9rem; }
+  th, td { text-align: left; padding: .35rem .6rem; border-bottom: 1px solid #ddd; vertical-align: top; }
+  th { color: #7a2a1a; }
+  code { background: #f7efe0; padding: 0 .25rem; border-radius: 3px; }
+  pre { background: #f7efe0; padding: .8rem; border-radius: 4px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  @media print { body { background: #fff; } }
+</style>
+</head>
+<body>
+<h1>Day 1 progress</h1>
+<p>Plan: <a href="../portfolio-mvp-plan.html">portfolio-mvp-plan.md</a>. Last updated: 2026-12-25.</p>
+<p>Status key: ✅ done · 🔄 in progress · ⬜ not started · ⚠️ blocked</p>
+<p>Work up to task 7 is committed as <code>71050ed</code>.</p>
+<h2>Summary</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Task</th>
+<th>Status</th>
+<th>Estimate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Repo and tooling</td>
+<td>✅ Done</td>
+<td>30 min</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Docker Compose</td>
+<td>✅ Done (React service added in task 8)</td>
+<td>45 min</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Flask skeleton</td>
+<td>✅ Done</td>
+<td>45 min</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Database layer</td>
+<td>✅ Done</td>
+<td>30 min</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Lesson models and first migration</td>
+<td>✅ Done</td>
+<td>60 min</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Lesson importer</td>
+<td>✅ Done</td>
+<td>75 min</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Lesson API</td>
+<td>✅ Done</td>
+<td>30 min</td>
+</tr>
+<tr>
+<td>8</td>
+<td>React page</td>
+<td>✅ Done</td>
+<td>60 min</td>
+</tr>
+<tr>
+<td>9</td>
+<td>CI</td>
+<td>⬜ Not started</td>
+<td>45 min</td>
+</tr>
+<tr>
+<td>10</td>
+<td>First deploy</td>
+<td>⬜ Not started</td>
+<td>90 min</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Concierge test</td>
+<td>⬜ Not started</td>
+<td>30 min</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Decision log and commit</td>
+<td>🔄 Partly done: decisions logged as we go, final entry pending</td>
+<td>15 min</td>
+</tr>
+</tbody>
+</table>
+<p>8 of 12 tasks done.</p>
+<h2>Task details</h2>
+<h3>1. Repo and tooling ✅</h3>
+<ul>
+<li>Folders <code>backend/</code>, <code>frontend/</code>, <code>content/</code>, <code>docs/</code>, <code>scripts/</code>.</li>
+<li><a href="../../.gitignore">.gitignore</a>, <a href="../../.gitattributes">.gitattributes</a>, <a href="../../.env.example">.env.example</a> and <a href="../../README.html">README.md</a>.</li>
+<li>Docker Desktop installed with WSL 2. The local Python is 3.9, so the backend runs on Python 3.12 inside Docker.</li>
+<li>Check: <code>git check-ignore .env</code> prints <code>.env</code>.</li>
+</ul>
+<h3>2. Docker Compose ✅</h3>
+<ul>
+<li><a href="../../docker-compose.yml">docker-compose.yml</a> runs Postgres 16 and the Flask API. Ports are bound to <code>127.0.0.1</code> only.</li>
+<li>The React service is not in Compose yet. It is added in task 8, when <code>frontend/</code> has code.</li>
+<li>Check: <code>docker compose ps</code> shows <code>db</code> (healthy) and <code>api</code> as Up.</li>
+</ul>
+<h3>3. Flask skeleton ✅</h3>
+<ul>
+<li>App factory in <a href="../../backend/app/__init__.py">app/__init__.py</a>, config from environment variables, <code>GET /health</code> and <code>GET /health/db</code>, pytest setup.</li>
+<li>Check: <code>curl.exe http://127.0.0.1:5000/health</code> returns <code>{"status":"ok"}</code>.</li>
+</ul>
+<h3>4. Database layer ✅</h3>
+<ul>
+<li>SQLAlchemy and Alembic. The API connects as <code>colander_app</code> (not a superuser, no RLS bypass). Migrations and the importer run as the owner, <code>colander_owner</code>.</li>
+<li>Role setup is in <a href="../../backend/docker/initdb/01-app-role.sh">01-app-role.sh</a>. It runs only when the database volume is first created.</li>
+<li>Check: query <code>pg_roles</code>; <code>colander_app</code> shows <code>rolsuper</code> and <code>rolbypassrls</code> as <code>f</code>. A test covers this.</li>
+</ul>
+<h3>5. Lesson models and first migration ✅</h3>
+<ul>
+<li>Five tables: <code>lessons</code>, <code>lesson_lines</code>, <code>lesson_words</code>, <code>lesson_notes</code>, <code>lesson_vocab</code>. See <a href="../../backend/app/models.py">models.py</a> and <a href="../../backend/migrations/versions/0001_lesson_content_tables.py">0001_lesson_content_tables.py</a>.</li>
+<li>Lessons 3 to 7 have different shapes, so type-specific fields live in a JSONB <code>content</code> column.</li>
+<li>Word timings are stored in seconds.</li>
+<li>Check: <code>docker compose exec api alembic current</code> prints <code>0001 (head)</code>.</li>
+</ul>
+<h3>6. Lesson importer ✅</h3>
+<ul>
+<li><a href="../../backend/app/importer.py">importer.py</a> and <code>flask --app app import-lessons</code>. Safe to run twice.</li>
+<li>Result: 7 lessons, 22 lines, 60 words, 9 notes, 8 vocabulary items.</li>
+<li>Check: run the command twice, then count the rows; the numbers stay the same.</li>
+</ul>
+<h3>7. Lesson API ✅</h3>
+<ul>
+<li><code>GET /lessons</code> and <code>GET /lessons/&lt;id&gt;</code> in <a href="../../backend/app/lessons.py">lessons.py</a>. Unknown id gives 404, database errors give a generic 503.</li>
+<li>Check: <code>curl.exe http://127.0.0.1:5000/lessons</code>.</li>
+</ul>
+<h3>8. React page ✅</h3>
+<ul>
+<li>React 19, TypeScript and Vite in <a href="../../frontend">frontend/</a>. A lesson list (<code>#/</code>) and a lesson page (<code>#/lessons/&lt;id&gt;</code>) showing the Portuguese and English lines, with loading and error states.</li>
+<li>The <code>web</code> service is in <a href="../../docker-compose.yml">docker-compose.yml</a>, on <code>127.0.0.1:5173</code>. Open it as <code>localhost</code>, because the API's CORS setting allows only <code>http://localhost:5173</code>.</li>
+<li>Check: open <code>http://localhost:5173/#/lessons/lesson-01</code> and see the five lines of Lesson 1.</li>
+</ul>
+<h3>9. CI ⬜</h3>
+<ul>
+<li>GitHub Actions with ruff, pytest against a Postgres service, and the frontend typecheck and build.</li>
+<li>Done when: a push runs green.</li>
+</ul>
+<h3>10. First deploy ⬜</h3>
+<ul>
+<li>Neon database, API on Render or Fly.io, frontend on Vercel. Run migrations and the importer against production.</li>
+<li>Done when: a live URL shows Lesson 1 from the database.</li>
+</ul>
+<h3>11. Concierge test ⬜</h3>
+<ul>
+<li>Record Lesson 1 audio and send it to the adult interviewees who said yes, asking them to record themselves and send it back.</li>
+<li>Done when: messages are sent.</li>
+</ul>
+<h3>12. Decision log and commit 🔄</h3>
+<ul>
+<li>Decisions so far are in <a href="../decisions.html">decisions.md</a>. Add any change from tasks 8 to 11, and commit.</li>
+</ul>
+<h2>Tests and checks</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docker compose exec api pytest</code></td>
+<td>30 passed</td>
+</tr>
+<tr>
+<td><code>docker compose exec api ruff check .</code></td>
+<td>All checks passed</td>
+</tr>
+<tr>
+<td><code>docker compose exec web npm run build</code></td>
+<td>Typecheck and build passed</td>
+</tr>
+</tbody>
+</table>
+<h2>Changes from the original plan</h2>
+<ul>
+<li>The React service moved from task 2 to task 8.</li>
+<li>The frontend uses hash routes instead of a router library, to keep dependencies small.</li>
+<li>The backend runs on Python 3.12 inside Docker, because the local Python is 3.9.</li>
+<li>Lesson storage uses a JSONB <code>content</code> column, because lessons 3 to 7 are not dialogues.</li>
+<li>The browsable API docs page (Swagger) was suggested but not added.</li>
+</ul>
+<h2>Open items</h2>
+<ul>
+<li>Push the commit to GitHub when you are ready.</li>
+<li>Day 1 is estimated at about 9 hours. If it slips, move task 10 (deploy) to the morning of Day 2. Do not drop tasks 9 and 11.</li>
+</ul>
+</body>
+</html>

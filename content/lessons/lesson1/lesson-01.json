@@ -1,6 +1,7 @@
 {
   "id": "lesson-01",
   "number": 1,
+  "type": "shadowing",
   "register": "formal",
   "language": "pt-PT",
   "caricature": "lesson-01-caricature.png",

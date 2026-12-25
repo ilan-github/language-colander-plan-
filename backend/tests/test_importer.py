@@ -49,8 +49,8 @@ def test_imports_every_lesson_type(session):
 
     types = dict(session.execute(select(Lesson.id, Lesson.type)).all())
     assert types == {
-        "lesson-01": "dialogue",
-        "lesson-02": "dialogue",
+        "lesson-01": "shadowing",
+        "lesson-02": "shadowing",
         "lesson-03": "reading",
         "lesson-04": "writing",
         "lesson-05": "mission",
@@ -60,7 +60,7 @@ def test_imports_every_lesson_type(session):
 
 
 @needs_db
-def test_dialogue_lesson_is_normalised(session):
+def test_shadowing_lesson_is_normalised(session):
     import_lessons(session, CONTENT_DIR)
 
     lesson = session.get(Lesson, "lesson-01")
@@ -129,6 +129,7 @@ def test_reimport_updates_changed_lesson(session):
     "mutate, message",
     [
         (lambda d: d.pop("register"), "register"),
+        (lambda d: d.pop("type"), "type"),
         (lambda d: d.update(type="bogus"), "unknown lesson type"),
         (lambda d: d["title"].pop("en"), "en"),
     ],
@@ -154,7 +155,7 @@ def test_cli_command_imports_and_reports(app):
     result = runner.invoke(args=["import-lessons", "--content-dir", str(CONTENT_DIR)])
 
     assert result.exit_code == 0, result.output
-    assert "lesson-01  dialogue  5 lines  Pleased to meet you" in result.output
+    assert "lesson-01  shadowing 5 lines  Pleased to meet you" in result.output
     assert "Imported 7 lessons" in result.output
 
 

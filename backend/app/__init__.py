@@ -6,6 +6,7 @@ from .config import Config
 from .db import init_db
 from .health import bp as health_bp
 from .lessons import bp as lessons_bp
+from .writing import bp as writing_bp
 
 
 def create_app(config: dict | None = None) -> Flask:
@@ -18,5 +19,6 @@ def create_app(config: dict | None = None) -> Flask:
     init_db(app)
     app.register_blueprint(health_bp)
     app.register_blueprint(lessons_bp)
+    app.register_blueprint(writing_bp)
     app.cli.add_command(import_lessons_command)
     return app

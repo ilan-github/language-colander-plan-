@@ -34,7 +34,7 @@ def test_list_lessons(client, seeded):
     assert lessons[0] == {
         "id": "lesson-01",
         "number": 1,
-        "type": "dialogue",
+        "type": "shadowing",
         "title": {"pt": "Muito prazer", "en": "Pleased to meet you"},
         "caricature": "lesson-01-caricature.png",
         "lineCount": 5,
@@ -43,7 +43,7 @@ def test_list_lessons(client, seeded):
 
 
 @needs_db
-def test_get_dialogue_lesson(client, seeded):
+def test_get_shadowing_lesson(client, seeded):
     response = client.get("/lessons/lesson-01")
 
     assert response.status_code == 200

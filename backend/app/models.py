@@ -24,7 +24,7 @@ class Lesson(Base):
     __tablename__ = "lessons"
     __table_args__ = (
         CheckConstraint(
-            "type IN ('dialogue', 'reading', 'writing', 'mission', 'review')",
+            "type IN ('shadowing', 'reading', 'writing', 'mission', 'review')",
             name="ck_lessons_type",
         ),
     )

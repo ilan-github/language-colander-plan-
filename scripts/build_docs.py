@@ -1,6 +1,6 @@
 """Convert docs/*.md to styled HTML pages next to the markdown files.
 
-Usage: python scripts/build_docs.py
+Usage: python scripts/build_docs.py (converts every .md under docs/, including subfolders)
 """
 import re
 from pathlib import Path
@@ -8,7 +8,7 @@ from pathlib import Path
 import markdown
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
-SKIP = {"lean-canvas.md"}  # has a hand-built HTML layout
+SKIP = {"lean-canvas.md"}  # has a hand-built HTML layout, paths relative to docs/
 
 CSS = """
   body { font-family: Georgia, "Times New Roman", serif; max-width: 900px; margin: 1.5rem auto; padding: 0 1rem; color: #222; line-height: 1.5; background: #fdfaf4; }
@@ -52,6 +52,6 @@ def build(md_path: Path) -> Path:
 
 
 if __name__ == "__main__":
-    for path in sorted(DOCS.glob("*.md")):
-        if path.name not in SKIP:
-            print("wrote", build(path).name)
+    for path in sorted(DOCS.rglob("*.md")):
+        if path.relative_to(DOCS).as_posix() not in SKIP:
+            print("wrote", build(path).relative_to(DOCS).as_posix())

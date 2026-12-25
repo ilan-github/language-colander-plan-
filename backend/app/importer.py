@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session
 
 from .models import Lesson, LessonLine, LessonNote, LessonVocab, LessonWord
 
-LESSON_TYPES = ("dialogue", "reading", "writing", "mission", "review")
+LESSON_TYPES = ("shadowing", "reading", "writing", "mission", "review")
 
 # Keys stored in their own columns or tables. Everything else goes to Lesson.content.
 NORMALISED_KEYS = {
@@ -79,7 +79,7 @@ def _build_lines(raw_lines: list[dict]) -> list[LessonLine]:
 def import_lesson(session: Session, data: dict) -> Lesson:
     lesson_id = data.get("id", "<no id>")
     try:
-        lesson_type = data.get("type", "dialogue")  # lessons 1 and 2 have no type
+        lesson_type = data["type"]
         if lesson_type not in LESSON_TYPES:
             raise LessonFormatError(f"unknown lesson type {lesson_type!r}")
 
