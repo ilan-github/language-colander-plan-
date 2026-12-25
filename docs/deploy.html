@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deploy runbook</title>
+<style>
+  body { font-family: Georgia, "Times New Roman", serif; max-width: 900px; margin: 1.5rem auto; padding: 0 1rem; color: #222; line-height: 1.5; background: #fdfaf4; }
+  h1 { margin-bottom: .2rem; }
+  h2 { border-bottom: 2px solid #b8472f; padding-bottom: .2rem; margin-top: 2rem; color: #7a2a1a; }
+  h3 { color: #7a2a1a; }
+  a { color: #b8472f; }
+  table { border-collapse: collapse; width: 100%; margin: .6rem 0; font-size: .9rem; }
+  th, td { text-align: left; padding: .35rem .6rem; border-bottom: 1px solid #ddd; vertical-align: top; }
+  th { color: #7a2a1a; }
+  code { background: #f7efe0; padding: 0 .25rem; border-radius: 3px; }
+  pre { background: #f7efe0; padding: .8rem; border-radius: 4px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  @media print { body { background: #fff; } }
+</style>
+</head>
+<body>
+<h1>Deploy runbook</h1>
+<p>Neon (database), Render (API), Vercel (frontend). Everything in the repo is ready; the steps below need your own accounts. Do them in this order, because each step needs a value from the one before.</p>
+<p>Placeholders: <code>&lt;OWNER_URL&gt;</code> is the Neon connection string with the owner role, rewritten as <code>postgresql+psycopg://...?sslmode=require</code> (change the <code>postgresql://</code> prefix).</p>
+<h2>1. Neon: database</h2>
+<ol>
+<li>Create a project at neon.tech (region close to Render's, for example Frankfurt).</li>
+<li>Copy the <strong>direct</strong> (not pooled) connection string. Note the host, the owner role (usually <code>neondb_owner</code>), its password and the database name.</li>
+</ol>
+<h2>2. Create the app role, run migrations, import lessons</h2>
+<p>The API connects as a non-superuser role so Row-Level Security applies later. Migrations and the importer use the owner. Run from the repo root in PowerShell, with the real values:</p>
+<pre><code class="language-powershell"># App role (reuses the same script as local Docker)
+docker run --rm -v &quot;${PWD}/backend/docker/initdb:/s:ro&quot; `
+  -e PGHOST=&lt;neon-host&gt; -e PGPASSWORD=&lt;owner-password&gt; -e PGSSLMODE=require `
+  -e POSTGRES_USER=&lt;owner-role&gt; -e POSTGRES_DB=&lt;database&gt; `
+  -e APP_DB_USER=colander_app -e APP_DB_PASSWORD=&lt;new-app-password&gt; `
+  postgres:16-alpine sh /s/01-app-role.sh
+
+# Migrations and importer, as the owner
+docker compose run --rm --no-deps -e MIGRATION_DATABASE_URL=&quot;&lt;OWNER_URL&gt;&quot; api alembic upgrade head
+docker compose run --rm --no-deps -e MIGRATION_DATABASE_URL=&quot;&lt;OWNER_URL&gt;&quot; api flask --app app import-lessons
+</code></pre>
+<p>Run the role script once only. Run the importer again any time lesson content changes; it is safe to repeat.</p>
+<p>The API's <code>DATABASE_URL</code> is then <code>postgresql+psycopg://colander_app:&lt;new-app-password&gt;@&lt;neon-host&gt;/&lt;database&gt;?sslmode=require</code>.</p>
+<h2>3. Render: API</h2>
+<ol>
+<li>In Render, choose New, then Blueprint, and select this GitHub repo. It reads <a href="../render.yaml">render.yaml</a>.</li>
+<li>Fill in the prompted variables:</li>
+<li><code>DATABASE_URL</code>: the app-role URL from step 2.</li>
+<li><code>CORS_ORIGINS</code>: a placeholder for now (set the real value in step 5).</li>
+<li><code>ANTHROPIC_API_KEY</code>: optional; without it the writing check answers "not set up".</li>
+<li>After the deploy, check <code>https://&lt;service&gt;.onrender.com/health/db</code> returns <code>{"status":"ok"}</code> and <code>/lessons</code> lists 7 lessons.</li>
+</ol>
+<p>The free plan sleeps after inactivity, so the first request can take about a minute.</p>
+<h2>4. Vercel: frontend</h2>
+<ol>
+<li>Import the repo, and set <strong>Root Directory</strong> to <code>frontend</code>. Vite is detected automatically (build <code>npm run build</code>, output <code>dist</code>).</li>
+<li>Add the environment variable <code>VITE_API_URL</code> = <code>https://&lt;service&gt;.onrender.com</code> (no trailing slash). It is read at build time, so redeploy after changing it.</li>
+</ol>
+<p>The app uses hash routes, so no rewrite rules are needed.</p>
+<h2>5. Allow the frontend in CORS</h2>
+<p>In Render, set <code>CORS_ORIGINS</code> to the Vercel URL, for example <code>https://&lt;project&gt;.vercel.app</code> (no trailing slash, no path). Comma-separate several origins. Render redeploys on save.</p>
+<h2>Done when</h2>
+<p><code>https://&lt;project&gt;.vercel.app/#/lessons/lesson-01</code> shows the five lines of Lesson 1, loaded from the Neon database.</p>
+<h2>If it does not work</h2>
+<ul>
+<li>Page shows an error and the browser console mentions CORS: <code>CORS_ORIGINS</code> does not exactly match the Vercel URL.</li>
+<li>Request goes to <code>127.0.0.1:5000</code>: <code>VITE_API_URL</code> was not set at build time; set it and redeploy.</li>
+<li><code>/health/db</code> fails: check the <code>DATABASE_URL</code> password and that it ends with <code>?sslmode=require</code>.</li>
+<li><code>/lessons</code> is empty or errors: migrations or the importer were not run against Neon.</li>
+</ul>
+</body>
+</html>

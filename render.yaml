@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: language-colander-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    # The Dockerfile's default command is the Flask dev server with --debug.
+    # Gunicorn binds to 0.0.0.0:$PORT on its own when PORT is set (Render sets it).
+    dockerCommand: gunicorn --workers 2 --timeout 60 "app:create_app()"
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: WRITING_MODEL
+        value: claude-haiku-4-5

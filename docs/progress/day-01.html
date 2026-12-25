@@ -92,7 +92,7 @@
 <tr>
 <td>10</td>
 <td>First deploy</td>
-<td>⬜ Not started</td>
+<td>🔄 Repo ready (Render blueprint, runbook); account steps pending</td>
 <td>90 min</td>
 </tr>
 <tr>
@@ -166,9 +166,10 @@
 <li>Checked locally: the same backend steps against an empty Postgres gave 45 passed, 0 skipped.</li>
 <li>Done when: a push runs green.</li>
 </ul>
-<h3>10. First deploy ⬜</h3>
+<h3>10. First deploy 🔄</h3>
 <ul>
-<li>Neon database, API on Render or Fly.io, frontend on Vercel. Run migrations and the importer against production.</li>
+<li>Repo side is ready: gunicorn added to <a href="../../backend/requirements.txt">requirements.txt</a>, <a href="../../render.yaml">render.yaml</a> for the API, and the step-by-step <a href="../deploy.html">deploy runbook</a>. The production command was checked locally against the Docker database (<code>/health/db</code>, <code>/lessons</code> and the CORS header all correct).</li>
+<li>Still to do by hand, because they need your accounts: Neon database, Render blueprint, Vercel project, then set <code>CORS_ORIGINS</code>.</li>
 <li>Done when: a live URL shows Lesson 1 from the database.</li>
 </ul>
 <h3>11. Concierge test ⬜</h3>

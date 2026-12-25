@@ -19,7 +19,7 @@ Work up to task 7 is committed as `71050ed`.
 | 7 | Lesson API | ✅ Done | 30 min |
 | 8 | React page | ✅ Done | 60 min |
 | 9 | CI | 🔄 Workflow written, waiting for the first green run on GitHub | 45 min |
-| 10 | First deploy | ⬜ Not started | 90 min |
+| 10 | First deploy | 🔄 Repo ready (Render blueprint, runbook); account steps pending | 90 min |
 | 11 | Concierge test | ⬜ Not started | 30 min |
 | 12 | Decision log and commit | 🔄 Partly done: decisions logged as we go, final entry pending | 15 min |
 
@@ -82,9 +82,10 @@ Work up to task 7 is committed as `71050ed`.
 - Checked locally: the same backend steps against an empty Postgres gave 45 passed, 0 skipped.
 - Done when: a push runs green.
 
-### 10. First deploy ⬜
+### 10. First deploy 🔄
 
-- Neon database, API on Render or Fly.io, frontend on Vercel. Run migrations and the importer against production.
+- Repo side is ready: gunicorn added to [requirements.txt](../../backend/requirements.txt), [render.yaml](../../render.yaml) for the API, and the step-by-step [deploy runbook](../deploy.md). The production command was checked locally against the Docker database (`/health/db`, `/lessons` and the CORS header all correct).
+- Still to do by hand, because they need your accounts: Neon database, Render blueprint, Vercel project, then set `CORS_ORIGINS`.
 - Done when: a live URL shows Lesson 1 from the database.
 
 ### 11. Concierge test ⬜
