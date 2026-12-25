@@ -18,12 +18,12 @@ Work up to task 7 is committed as `71050ed`.
 | 6 | Lesson importer | ✅ Done | 75 min |
 | 7 | Lesson API | ✅ Done | 30 min |
 | 8 | React page | ✅ Done | 60 min |
-| 9 | CI | 🔄 Workflow written, waiting for the first green run on GitHub | 45 min |
+| 9 | CI | ✅ Done | 45 min |
 | 10 | First deploy | 🔄 Repo ready (Render blueprint, runbook); account steps pending | 90 min |
 | 11 | Concierge test | ⬜ Not started | 30 min |
 | 12 | Decision log and commit | 🔄 Partly done: decisions logged as we go, final entry pending | 15 min |
 
-8 of 12 tasks done.
+9 of 12 tasks done.
 
 ## Task details
 
@@ -75,12 +75,12 @@ Work up to task 7 is committed as `71050ed`.
 - The `web` service is in [docker-compose.yml](../../docker-compose.yml), on `127.0.0.1:5173`. Open it as `localhost`, because the API's CORS setting allows only `http://localhost:5173`.
 - Check: open `http://localhost:5173/#/lessons/lesson-01` and see the five lines of Lesson 1.
 
-### 9. CI 🔄
+### 9. CI ✅
 
 - [ci.yml](../../.github/workflows/ci.yml) runs on every push and pull request. Backend job: Postgres 16 service, app role created with the same [01-app-role.sh](../../backend/docker/initdb/01-app-role.sh), `alembic upgrade head`, `ruff check .`, then pytest. Frontend job: `npm ci` and `npm run build` (typecheck and build).
 - The database tests skip themselves when no database is configured, so the backend job fails if any test is skipped.
 - Checked locally: the same backend steps against an empty Postgres gave 45 passed, 0 skipped.
-- Done when: a push runs green.
+- Done when: a push runs green. Met: runs on `20a6b7f` and `7d9dc74` both passed (about 40 seconds each).
 
 ### 10. First deploy 🔄
 

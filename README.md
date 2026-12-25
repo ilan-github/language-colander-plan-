@@ -1,5 +1,7 @@
 # Language Colander: European Portuguese practice
 
+[![CI](https://github.com/ilan-github/language-colander-plan-/actions/workflows/ci.yml/badge.svg)](https://github.com/ilan-github/language-colander-plan-/actions/workflows/ci.yml)
+
 A web app for adults learning European Portuguese: weekly plans, shadowing with word-by-word audio, an AI writing check, and a teacher view that only shows a teacher their own students.
 
 Status: early development. The first slice is a 12-day MVP, see [docs/portfolio-mvp-plan.md](docs/portfolio-mvp-plan.md).
