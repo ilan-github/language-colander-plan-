@@ -75,6 +75,18 @@
 <td>Minors with school consent</td>
 </tr>
 <tr>
+<td>2026-12-25</td>
+<td>Lesson tables for the shared parts (lines, words, notes, vocabulary) and a JSONB <code>content</code> column for type-specific fields</td>
+<td>Lessons 3 to 7 differ in shape and are mostly free text, so separate tables would add little</td>
+<td>One table per lesson type, or all lessons as one JSON document</td>
+</tr>
+<tr>
+<td>2026-12-25</td>
+<td>Word timings stored in seconds (<code>start_s</code>, <code>end_s</code>)</td>
+<td>Matches the <code>start</code>/<code>end</code> fields in the lesson JSON and the browser audio <code>currentTime</code>, so no unit conversion</td>
+<td>Milliseconds</td>
+</tr>
+<tr>
 <td>2026-12-24</td>
 <td>Curated YouTube list, not live search</td>
 <td>Controlled quality and pt-PT, no quota or terms-of-service issues</td>

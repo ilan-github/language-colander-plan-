@@ -20,10 +20,12 @@ Frontend and API deploy separately. CI runs pytest, lint and the RLS tests.
 
 Content (imported from `content/lessons/*.json`, kept in Git):
 
-- `lessons` (id, number, register, language, title_pt, title_en)
-- `lesson_lines` (id, lesson_id, speaker, pt, en, literal, audio_url)
-- `lesson_words` (line_id, position, text, start_ms, end_ms)
+- `lessons` (id, number, type: dialogue|reading|writing|mission|review, register, language, title_pt, title_en, caricature, content JSONB)
+- `lesson_lines` (id, lesson_id, line_id, position, speaker, pt, en, literal, note_ids, audio_url)
+- `lesson_words` (id, line_pk, position, text, start_s, end_s). Times are seconds from the start of the line's audio.
 - `lesson_notes`, `lesson_vocab`
+
+`content` holds the fields that only some lesson types have (for example `mission`, `question`, `usefulWords`, `intro`, `rehearse`). Lessons 1 and 2 are dialogues, lesson 3 is reading, 4 is writing, 5 and 6 are missions, and 7 is a review. Only dialogue and reading lessons have lines, and only dialogue lessons have word timings.
 
 Users and tenancy:
 

@@ -35,11 +35,12 @@ Object storage: lesson audio only (no user recordings)
 <h2>Data model</h2>
 <p>Content (imported from <code>content/lessons/*.json</code>, kept in Git):</p>
 <ul>
-<li><code>lessons</code> (id, number, register, language, title_pt, title_en)</li>
-<li><code>lesson_lines</code> (id, lesson_id, speaker, pt, en, literal, audio_url)</li>
-<li><code>lesson_words</code> (line_id, position, text, start_ms, end_ms)</li>
+<li><code>lessons</code> (id, number, type: dialogue|reading|writing|mission|review, register, language, title_pt, title_en, caricature, content JSONB)</li>
+<li><code>lesson_lines</code> (id, lesson_id, line_id, position, speaker, pt, en, literal, note_ids, audio_url)</li>
+<li><code>lesson_words</code> (id, line_pk, position, text, start_s, end_s). Times are seconds from the start of the line's audio.</li>
 <li><code>lesson_notes</code>, <code>lesson_vocab</code></li>
 </ul>
+<p><code>content</code> holds the fields that only some lesson types have (for example <code>mission</code>, <code>question</code>, <code>usefulWords</code>, <code>intro</code>, <code>rehearse</code>). Lessons 1 and 2 are dialogues, lesson 3 is reading, 4 is writing, 5 and 6 are missions, and 7 is a review. Only dialogue and reading lessons have lines, and only dialogue lessons have word timings.</p>
 <p>Users and tenancy:</p>
 <ul>
 <li><code>schools</code> (id, name)</li>
