@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio MVP plan (12 days)</title>
+<style>
+  body { font-family: Georgia, "Times New Roman", serif; max-width: 900px; margin: 1.5rem auto; padding: 0 1rem; color: #222; line-height: 1.5; background: #fdfaf4; }
+  h1 { margin-bottom: .2rem; }
+  h2 { border-bottom: 2px solid #b8472f; padding-bottom: .2rem; margin-top: 2rem; color: #7a2a1a; }
+  h3 { color: #7a2a1a; }
+  a { color: #b8472f; }
+  table { border-collapse: collapse; width: 100%; margin: .6rem 0; font-size: .9rem; }
+  th, td { text-align: left; padding: .35rem .6rem; border-bottom: 1px solid #ddd; vertical-align: top; }
+  th { color: #7a2a1a; }
+  code { background: #f7efe0; padding: 0 .25rem; border-radius: 3px; }
+  pre { background: #f7efe0; padding: .8rem; border-radius: 4px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  @media print { body { background: #fff; } }
+</style>
+</head>
+<body>
+<h1>Portfolio MVP plan (12 days)</h1>
+<p>Goal: a small, deployed, end-to-end slice of the Portuguese learning app that shows AI engineering skills (streaming LLM UI, evals, tracing, multi-tenancy, security) on a Flask and React stack.</p>
+<h2>Stack</h2>
+<ul>
+<li>Backend: Flask, SQLAlchemy, Alembic, Postgres (Docker locally, Neon or Supabase hosted)</li>
+<li>Frontend: React, TypeScript, Vite</li>
+<li>LLM: SDK called directly, streamed over SSE</li>
+<li>Tracing: Langfuse. Tests and evals: pytest</li>
+<li>Agent tools: Python MCP SDK</li>
+<li>CI/CD: GitHub Actions, Docker</li>
+<li>Deploy: API on Render or Fly.io, frontend on Vercel</li>
+</ul>
+<p>Multi-tenancy uses Postgres Row-Level Security. The API sets the current user on each request (<code>SET LOCAL app.user_id</code>).</p>
+<h2>Day by day</h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Focus</th>
+<th>Done when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Repo, Docker Compose (Flask, Postgres, React), models and migrations, lesson importer from <code>content/lessons/*.json</code>, CI (pytest and lint), first deploy. <strong>Also: send Lesson 1 audio to the adult "yes" interviewees (concierge test) and start the decision log</strong></td>
+<td>Live URL shows Lesson 1 from the DB; concierge test sent</td>
+</tr>
+<tr>
+<td>2</td>
+<td>JWT auth, student and teacher roles, onboarding form, RLS policies (new for you coming from MySQL: spend time on Postgres RLS and <code>SET LOCAL</code>)</td>
+<td>Two teachers see only their own students, proven by a pytest that runs in CI</td>
+</tr>
+<tr>
+<td>3</td>
+<td>TTS script for lessons 1-3, filling <code>audio</code> and <code>words[].start/end</code></td>
+<td>Audio and word timings are in the data</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Shadowing player: glowing words, slow and normal speed, repeat a line</td>
+<td>Works on the live site</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Writing checker: Flask SSE endpoint, structured LLM output, streaming diff UI with a reason per change, error handling</td>
+<td>Streams, and handles malformed output</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Evals: 40 test sentences in pytest, metrics for over-correction, missed errors and Brazilian drift. One prompt iteration</td>
+<td>Before and after results table in the repo</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Tracing and feedback: Langfuse traces from UI to API to model, cost and latency per request, thumbs and edited-correction capture</td>
+<td>One user action traceable end to end</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Plan agent: weekly plan with tool calls, exposed as a Python MCP server, user approval before saving</td>
+<td>Approved plan shows in the weekly view</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Record in browser, speech-to-text, compare to expected text, flag words, LLM tip per flagged word (traced and evaluated), audio processed in memory</td>
+<td>Flagged words with tips appear on a mispronounced line</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Teacher dashboard and sheet upload (private or school visibility)</td>
+<td>Cross-tenant tests pass in CI</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Curated YouTube hearing item with a question. Prompt-injection and tool-access tests. <strong>Also: let 3-5 people try the live app and note where they get stuck</strong></td>
+<td>Tests in CI and documented; user notes saved</td>
+</tr>
+<tr>
+<td>12</td>
+<td>README, architecture diagram, trade-offs, cost per user, eval results, seeded demo accounts, 2-minute demo video. <strong>Also: one-page case study (problem, users, experiments, results, decisions) and the final CV with project links</strong></td>
+<td>A stranger understands and tries it in five minutes</td>
+</tr>
+</tbody>
+</table>
+<h2>Day 1 tasks</h2>
+<p>Order matters: each task builds on the one before. Times are estimates for about 8 hours.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Task</th>
+<th>Time</th>
+<th>Done when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Repo and tooling.</strong> Folders <code>backend/</code>, <code>frontend/</code>, <code>content/</code>, <code>docs/</code>. <code>.gitignore</code>, <code>.env.example</code>, README stub. Check Node, Docker and Python versions (local Python is 3.9, so run the backend on a newer version inside Docker)</td>
+<td>30 min</td>
+<td>Repo structure committed</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Docker Compose.</strong> Services for Postgres, Flask API and the React dev server</td>
+<td>45 min</td>
+<td><code>docker compose up</code> starts all three</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Flask skeleton.</strong> App factory, config from environment variables, <code>/health</code> endpoint, pytest setup</td>
+<td>45 min</td>
+<td><code>/health</code> returns 200, and a test passes</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Database layer.</strong> SQLAlchemy, Alembic, and an app database role that is not a superuser (needed for RLS on Day 2)</td>
+<td>30 min</td>
+<td>Alembic runs against the Compose database as the app role</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Lesson models and first migration.</strong> Tables <code>lessons</code>, <code>lesson_lines</code>, <code>lesson_words</code>, <code>lesson_notes</code>, <code>lesson_vocab</code>. Users and tenancy tables wait until Day 2</td>
+<td>60 min</td>
+<td><code>alembic upgrade head</code> creates the tables</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Lesson importer.</strong> Reads <code>content/lessons/**/*.json</code>, safe to run twice (upsert), with a test using Lesson 1</td>
+<td>75 min</td>
+<td>Importing all 7 lessons works and re-running creates no duplicates</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Lesson API.</strong> <code>GET /lessons</code> and <code>GET /lessons/&lt;id&gt;</code> with tests</td>
+<td>30 min</td>
+<td>Tests return Lesson 1 with lines and words</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>React page.</strong> React, TypeScript and Vite. A lesson list and a lesson page showing Portuguese and English lines</td>
+<td>60 min</td>
+<td>Lesson 1 is visible in the browser, locally</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>CI.</strong> GitHub Actions with ruff, pytest against a Postgres service, and the frontend typecheck and build</td>
+<td>45 min</td>
+<td>A pull request or push runs green</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>First deploy.</strong> Neon database, API on Render or Fly.io, frontend on Vercel. Run migrations and the importer against production</td>
+<td>90 min</td>
+<td>A live URL shows Lesson 1 from the database</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Concierge test.</strong> Record Lesson 1 audio yourself or with a native speaker, and send it to the adult interviewees who said yes, asking them to record themselves and send it back</td>
+<td>30 min</td>
+<td>Messages sent</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Decision log and commit.</strong> Note anything that changed (for example the hosting choices), and commit with a clear message</td>
+<td>15 min</td>
+<td>Log updated and work pushed</td>
+</tr>
+</tbody>
+</table>
+<p>Total: about 9 hours. If Day 1 slips, move task 10 (deploy) to the first half of Day 2 before dropping anything else. Never drop tasks 9 and 11. CI protects the later RLS tests, and the concierge test needs time to produce results.</p>
+<h2>Cut list (document as future work)</h2>
+<ul>
+<li>Phone and notification sending (store the preference only)</li>
+<li>Payments and school admin flows</li>
+<li>TV and reading recommendations</li>
+<li>Lessons 4-7 polish</li>
+<li>Real native-speaker audio</li>
+<li>Shadowing <strong>Analyse</strong> button with deeper AI feedback on the recording (see the post-MVP section in <a href="./tech-spec.html">tech-spec.md</a>)</li>
+</ul>
+<h2>Rules</h2>
+<ul>
+<li>If a day slips by more than half a day, drop its lowest-value item.</li>
+<li>Protect days 6, 7 and 11 (evals, tracing, security) over UI polish.</li>
+<li>Commit daily with clear messages.</li>
+<li>Keep a short decision log as you go (what was cut and why, what users said).</li>
+<li>Concierge test and user tests use adults only, and recordings are deleted after feedback.</li>
+<li>Apply for jobs while building, not after. Primary targets: forward-deployed, AI full-stack and applied AI engineer roles. Product manager roles are secondary and should be technical (developer tools, test automation, AI evals).</li>
+<li>Do not put client details, code or screenshots from the confidential client project in the portfolio.</li>
+</ul>
+</body>
+</html>

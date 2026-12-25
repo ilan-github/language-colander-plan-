@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision log</title>
+<style>
+  body { font-family: Georgia, "Times New Roman", serif; max-width: 900px; margin: 1.5rem auto; padding: 0 1rem; color: #222; line-height: 1.5; background: #fdfaf4; }
+  h1 { margin-bottom: .2rem; }
+  h2 { border-bottom: 2px solid #b8472f; padding-bottom: .2rem; margin-top: 2rem; color: #7a2a1a; }
+  h3 { color: #7a2a1a; }
+  a { color: #b8472f; }
+  table { border-collapse: collapse; width: 100%; margin: .6rem 0; font-size: .9rem; }
+  th, td { text-align: left; padding: .35rem .6rem; border-bottom: 1px solid #ddd; vertical-align: top; }
+  th { color: #7a2a1a; }
+  code { background: #f7efe0; padding: 0 .25rem; border-radius: 3px; }
+  pre { background: #f7efe0; padding: .8rem; border-radius: 4px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  @media print { body { background: #fff; } }
+</style>
+</head>
+<body>
+<h1>Decision log</h1>
+<p>One entry per decision. Add user feedback and what changed because of it.</p>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Decision</th>
+<th>Why</th>
+<th>Alternatives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-24</td>
+<td>Postgres, not MySQL</td>
+<td>Row-Level Security for teacher and student isolation, and the target jobs ask for it</td>
+<td>MySQL (known, but no RLS)</td>
+</tr>
+<tr>
+<td>2026-12-24</td>
+<td>Lesson content stays in Git as JSON and is imported to the DB</td>
+<td>Already exists, reviewable, easy to regenerate audio</td>
+<td>Editing lessons in the DB</td>
+</tr>
+<tr>
+<td>2026-12-24</td>
+<td>Flask and React backend and frontend</td>
+<td>Existing strength, so the time goes to the AI parts</td>
+<td>Next.js, FastAPI</td>
+</tr>
+<tr>
+<td>2026-12-24</td>
+<td>Speaking feedback is a transcript comparison, no stored audio</td>
+<td>Cheap, explainable and evaluable, and avoids storing voice data</td>
+<td>Dedicated pronunciation scoring service</td>
+</tr>
+<tr>
+<td>2026-12-24</td>
+<td>Speaking tips come from an LLM that only sees the deterministically flagged words</td>
+<td>Grounded and evaluable, so it explains mistakes instead of inventing them</td>
+<td>LLM judging the whole transcript</td>
+</tr>
+<tr>
+<td>2026-12-24</td>
+<td>Shadowing Analyse button (AI that hears the audio) is post-MVP</td>
+<td>The MVP feedback works from a transcript. Hearing the audio needs an audio-capable model checked on pt-PT, and costs more per request. The MVP flow is designed so it can be added</td>
+<td>Build it in the 12 days</td>
+</tr>
+<tr>
+<td>2026-12-24</td>
+<td>Adults only for the MVP</td>
+<td>Avoids parental-consent requirements for under-13s</td>
+<td>Minors with school consent</td>
+</tr>
+<tr>
+<td>2026-12-24</td>
+<td>Curated YouTube list, not live search</td>
+<td>Controlled quality and pt-PT, no quota or terms-of-service issues</td>
+<td>YouTube search API</td>
+</tr>
+<tr>
+<td>2026-12-24</td>
+<td>Cut notifications, payments, recommendations</td>
+<td>Not needed to show the core skills in 12 days</td>
+<td>Build them</td>
+</tr>
+</tbody>
+</table>
+<h2>User feedback</h2>
+<p>(Add entries after the concierge test and the user tests: who, what they did, where they got stuck, what you changed.)</p>
+</body>
+</html>

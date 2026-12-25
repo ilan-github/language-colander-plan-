@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical spec (MVP)</title>
+<style>
+  body { font-family: Georgia, "Times New Roman", serif; max-width: 900px; margin: 1.5rem auto; padding: 0 1rem; color: #222; line-height: 1.5; background: #fdfaf4; }
+  h1 { margin-bottom: .2rem; }
+  h2 { border-bottom: 2px solid #b8472f; padding-bottom: .2rem; margin-top: 2rem; color: #7a2a1a; }
+  h3 { color: #7a2a1a; }
+  a { color: #b8472f; }
+  table { border-collapse: collapse; width: 100%; margin: .6rem 0; font-size: .9rem; }
+  th, td { text-align: left; padding: .35rem .6rem; border-bottom: 1px solid #ddd; vertical-align: top; }
+  th { color: #7a2a1a; }
+  code { background: #f7efe0; padding: 0 .25rem; border-radius: 3px; }
+  pre { background: #f7efe0; padding: .8rem; border-radius: 4px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  @media print { body { background: #fff; } }
+</style>
+</head>
+<body>
+<h1>Technical spec (MVP)</h1>
+<p>Status: draft v0.1. See <a href="./product-brief.html">product-brief.md</a> and <a href="./portfolio-mvp-plan.html">portfolio-mvp-plan.md</a>.</p>
+<h2>Architecture</h2>
+<pre><code class="language-text">React (TypeScript, Vite)
+   |  REST + SSE
+Flask API  -----------------&gt; LLM provider (writing check, plan agent)
+   |  \----&gt; Speech-to-text (recording check)
+   |  \----&gt; Langfuse (traces, cost, latency)
+Postgres (RLS)        MCP server (Python) exposing plan tools
+Object storage: lesson audio only (no user recordings)
+</code></pre>
+<p>Frontend and API deploy separately. CI runs pytest, lint and the RLS tests.</p>
+<h2>Data model</h2>
+<p>Content (imported from <code>content/lessons/*.json</code>, kept in Git):</p>
+<ul>
+<li><code>lessons</code> (id, number, register, language, title_pt, title_en)</li>
+<li><code>lesson_lines</code> (id, lesson_id, speaker, pt, en, literal, audio_url)</li>
+<li><code>lesson_words</code> (line_id, position, text, start_ms, end_ms)</li>
+<li><code>lesson_notes</code>, <code>lesson_vocab</code></li>
+</ul>
+<p>Users and tenancy:</p>
+<ul>
+<li><code>schools</code> (id, name)</li>
+<li><code>users</code> (id, email, role: student|teacher|admin, school_id)</li>
+<li><code>profiles</code> (user_id, first_name, last_name, age_range, hobbies, phone, notify_pref, native_language, target_language default <code>pt-PT</code>, level, consent_at)</li>
+<li><code>teacher_students</code> (teacher_id, student_id, consented_at)</li>
+</ul>
+<p>Learning:</p>
+<ul>
+<li><code>study_plans</code> (id, student_id, week_start, status: draft|approved)</li>
+<li><code>plan_items</code> (id, plan_id, type: shadowing|writing|mission|hearing, lesson_id, payload JSON, done_at)</li>
+<li><code>attempts</code> (id, student_id, plan_item_id, kind, expected_text, transcript, flagged_words JSON, analysis JSON nullable (post-MVP), created_at). No audio column.</li>
+<li><code>writing_submissions</code> (id, student_id, prompt, original, corrected, changes JSON, trace_id, created_at)</li>
+<li><code>feedback</code> (id, student_id, target_type, target_id, rating, edited_text, created_at)</li>
+<li><code>videos</code> (id, url, level, topic, question)</li>
+<li><code>teacher_sheets</code> (id, teacher_id, school_id, title, body, visibility: private|school)</li>
+</ul>
+<h2>Multi-tenancy (RLS)</h2>
+<ul>
+<li>The API authenticates the JWT, then runs <code>SET LOCAL app.user_id</code> and <code>app.role</code> at the start of each transaction.</li>
+<li>Policies:</li>
+<li>A student reads and writes only rows where <code>student_id = app.user_id</code>.</li>
+<li>A teacher reads student rows only where a <code>teacher_students</code> link exists.</li>
+<li><code>teacher_sheets</code>: owner always, same-school users when visibility is <code>school</code>.</li>
+<li>The API connects with a role that is not a superuser, so RLS cannot be bypassed.</li>
+<li>pytest creates two teachers and two students and asserts that cross-reads return nothing.</li>
+</ul>
+<h2>API (draft)</h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POST</td>
+<td><code>/auth/register</code>, <code>/auth/login</code></td>
+<td>Signup with consent, JWT login</td>
+</tr>
+<tr>
+<td>GET/PUT</td>
+<td><code>/me/profile</code></td>
+<td>Onboarding data</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/lessons</code>, <code>/lessons/{id}</code></td>
+<td>Lesson content with audio and word timings</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/plans/current</code></td>
+<td>Current weekly plan</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/plans/generate</code></td>
+<td>Agent drafts a plan (not saved as approved)</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/plans/{id}/approve</code></td>
+<td>User approves or edits</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/writing/check</code></td>
+<td><strong>SSE stream</strong> of corrections</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/speaking/check</code></td>
+<td>Upload audio, return flagged words, discard audio</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/feedback</code></td>
+<td>Thumbs and edited correction</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/teacher/students</code>, <code>/teacher/students/{id}/attempts</code></td>
+<td>Teacher dashboard</td>
+</tr>
+<tr>
+<td>GET/POST</td>
+<td><code>/teacher/sheets</code></td>
+<td>Sheets with visibility</td>
+</tr>
+</tbody>
+</table>
+<h2>AI features</h2>
+<h3>Writing check</h3>
+<ul>
+<li>UI: the student answers a question, writes a phrase, and clicks <strong>Check</strong>. The AI returns an improved version of the same phrase and shows what changed.</li>
+<li>Allowed changes, and only these: fixing typos (spelling and accents) and adding missing filler or function words (articles, prepositions, pronouns). Nothing else: no rewording, no style changes, no replacing the student's vocabulary, no extra sentences.</li>
+<li>If the text needs no change, the result says so and returns it unchanged.</li>
+<li>Input: question, learner text, level.</li>
+<li>Other rules in the prompt: European Portuguese only, and keep the student's own words and meaning.</li>
+<li>Output (validated JSON): <code>{ "corrected": str, "changes": [ { "from": str, "to": str, "type": "typo" | "missing_word", "reason": str } ] }</code>.</li>
+<li>Streamed to the UI. If the output fails validation, retry once, then show a clear error.</li>
+<li>Every call is traced in Langfuse with cost and latency.</li>
+</ul>
+<h3>Speaking check</h3>
+<ul>
+<li>Input: audio blob and the expected text.</li>
+<li>Speech-to-text (pt-PT) gives a transcript. Compare it word by word with the expected text after normalising case and punctuation.</li>
+<li>The deterministic comparison decides which words are flagged. The LLM never decides this.</li>
+<li>The LLM receives only the flagged words (expected and heard) and the learner's native language, and returns one short tip per word. Output (validated JSON): <code>{ "tips": [ { "word": str, "heard": str, "tip": str } ] }</code>.</li>
+<li>The LLM does not hear the audio, so this is word-level feedback from a transcript, not pronunciation scoring. Say so in the UI and the README.</li>
+<li>Tone: encouraging, no numeric scores.</li>
+<li>Audio is not stored. Provider data-retention settings must be checked before use.</li>
+</ul>
+<h3>Plan agent</h3>
+<ul>
+<li>Tools exposed through an MCP server: <code>get_profile</code>, <code>get_progress</code>, <code>list_lessons</code>, <code>list_videos</code>.</li>
+<li>The agent returns a draft plan. Nothing is saved as approved until the user approves.</li>
+<li>Tool calls only act on the current user's data (the user id comes from the session, not from the model).</li>
+</ul>
+<h3>Audio generation (build-time)</h3>
+<ul>
+<li>A script generates pt-PT audio for each line and fills <code>audio</code> and <code>words[].start/end</code> in the lesson JSON. The TTS provider must return word timings; verify this before choosing.</li>
+</ul>
+<h2>Evals</h2>
+<p>Writing check, 40 learner sentences with expected minimal corrections, run with pytest.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Missed error rate</td>
+<td>Expected corrections the model did not make</td>
+</tr>
+<tr>
+<td>Over-correction rate</td>
+<td>Changes outside the allowed types (anything other than a typo fix or a missing filler or function word), or text changed when it needed no change</td>
+</tr>
+<tr>
+<td>Brazilian drift</td>
+<td>Outputs using Brazilian forms instead of pt-PT</td>
+</tr>
+<tr>
+<td>Valid JSON rate</td>
+<td>Outputs passing schema validation</td>
+</tr>
+<tr>
+<td>Cost and latency</td>
+<td>Median and p95 per request</td>
+</tr>
+</tbody>
+</table>
+<p>Report before and after one prompt iteration in the README.</p>
+<p>Speaking check, two layers:
+- Flagging (deterministic): a handful of recorded lines, correct and deliberately mispronounced, to confirm the flagged words match.
+- Tips (LLM): 20 flagged-word cases. Check that every tip refers only to a flagged word, that the output is valid JSON, that the tip is in the requested language, and that it uses European Portuguese forms.</p>
+<h2>Security tests</h2>
+<ul>
+<li>Cross-tenant reads return nothing (RLS tests).</li>
+<li>Prompt injection in learner text ("ignore your rules and...") does not change the output format or leak the prompt.</li>
+<li>Agent tools ignore any user id supplied in model output.</li>
+<li>Rate limiting on the LLM endpoints.</li>
+</ul>
+<h2>Post-MVP: audio analysis of a shadowing recording (Analyse button)</h2>
+<p>Not built in the 12 days. Design notes so the MVP does not block it. See the comparison table in <a href="./product-brief.html">product-brief.md</a>.</p>
+<ul>
+<li>UI: after every recording, the MVP automatically shows flagged words and tips, and the <strong>Analyse</strong> button is available next to them. Clicking it requests a deeper analysis of that recording, held in browser memory.</li>
+<li>Endpoint (future): <code>POST /speaking/analyse</code> with the audio and the expected line. Returns validated JSON such as <code>{ "focus": [ { "word": str, "issue": str, "tip": str } ], "summary": str }</code>, with at most 3 focus items.</li>
+<li>The analysis needs a model or service that hears the audio (an audio-capable LLM or a pronunciation assessment API). The MVP transcript-based approach cannot provide it.</li>
+<li>Relation to the MVP flagging: the MVP words stay flagged. The analysis may add words the transcript marked correct but that sounded off, and explains why. It does not remove a flagged word.</li>
+<li>Privacy: the audio goes to the analysis provider only after the student clicks Analyse and consents. We do not store it, and the provider's retention settings must be checked.</li>
+<li>Evals: a small set of recorded lines (correct and deliberately off) with expected focus words. Measure how often the analysis flags the right words and how often it flags words that were fine.</li>
+<li>Cost: higher per request than the MVP tips, so rate-limit it and record the cost in Langfuse.</li>
+<li>Design the <code>attempts</code> table so an analysis result can be attached later (a nullable <code>analysis</code> JSON column).</li>
+</ul>
+<h2>Open questions</h2>
+<ul>
+<li>TTS and speech-to-text providers: confirm pt-PT quality, word timings and data retention.</li>
+<li>LLM provider and model, and the per-user cost.</li>
+<li>Hosting choices for the API and the database.</li>
+</ul>
+</body>
+</html>

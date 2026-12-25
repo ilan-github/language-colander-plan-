@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lean Canvas – Plan A (v0.1)</title>
+<style>
+  body { font-family: Georgia, "Times New Roman", serif; max-width: 1400px; margin: 1.5rem auto; padding: 0 1rem; color: #222; line-height: 1.4; background: #fdfaf4; }
+  h1 { margin-bottom: .2rem; }
+  .sub { color: #777; margin: 0 0 1rem; font-size: .9rem; }
+  .legend { font-size: .85rem; margin-bottom: 1rem; }
+  .canvas { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
+  .box { background: #fff; border: 1px solid #d9cdb4; border-radius: 4px; padding: .6rem .8rem; font-size: .85rem; }
+  .box h2 { margin: 0 0 .4rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: #7a2a1a; border-bottom: 2px solid #b8472f; padding-bottom: .2rem; }
+  .box h3 { margin: .6rem 0 .2rem; font-size: .75rem; text-transform: uppercase; color: #555; }
+  .box ul, .box ol { margin: 0; padding-left: 1.1rem; }
+  .box li { margin-bottom: .25rem; }
+  .problem { grid-column: 1 / span 2; grid-row: 1 / span 2; }
+  .solution { grid-column: 3 / span 2; grid-row: 1; }
+  .metrics { grid-column: 3 / span 2; grid-row: 2; }
+  .uvp { grid-column: 5 / span 2; grid-row: 1 / span 2; background: #f7efe0; }
+  .advantage { grid-column: 7 / span 2; grid-row: 1; }
+  .channels { grid-column: 7 / span 2; grid-row: 2; }
+  .segments { grid-column: 9 / span 2; grid-row: 1 / span 2; }
+  .cost { grid-column: 1 / span 5; grid-row: 3; }
+  .revenue { grid-column: 6 / span 5; grid-row: 3; }
+  .tag { display: inline-block; font-size: .7rem; padding: 0 .35rem; border-radius: 3px; margin-right: .2rem; white-space: nowrap; }
+  .ok { background: #dff0d8; color: #2d5a1e; }
+  .weak { background: #fcf3cf; color: #7a5b00; }
+  .unk { background: #f2dede; color: #8a2a2a; }
+  table { border-collapse: collapse; width: 100%; margin-top: .4rem; font-size: .85rem; }
+  th, td { text-align: left; padding: .3rem .6rem; border-bottom: 1px solid #ddd; vertical-align: top; }
+  th { color: #7a2a1a; }
+  h2.section { border-bottom: 2px solid #b8472f; padding-bottom: .2rem; margin-top: 2rem; color: #7a2a1a; }
+  @media (max-width: 900px) {
+    .canvas { grid-template-columns: 1fr; }
+    .box { grid-column: auto !important; grid-row: auto !important; }
+  }
+  @media print { body { background: #fff; } }
+</style>
+</head>
+<body>
+
+<h1>Lean Canvas – Plan A (v0.1)</h1>
+<p class="sub">Based on 7 problem interviews (Tal, Yigal, Yael, Tsofit, Kenia, Ran, David), Dec 2026. <strong>Concept:</strong> speaking-confidence practice for adults learning European Portuguese in Portugal.</p>
+<p class="legend">
+  <span class="tag ok">✅ supported</span> by interviews ·
+  <span class="tag weak">⚠️ weak</span> or partial evidence ·
+  <span class="tag unk">❓ untested</span> assumption
+</p>
+
+<div class="canvas">
+
+  <div class="box problem">
+    <h2>1 · Problem</h2>
+    <ol>
+      <li><strong>Freezing or getting embarrassed in real conversations</strong>; people switch to English once they notice you are a foreigner. <span class="tag ok">✅ 6/7</span></li>
+      <li><strong>Understanding fast, real-speed European Portuguese</strong> (about 70–80% comprehension). <span class="tag ok">✅</span></li>
+      <li><strong>No feedback</strong>: nobody to ask whether you were right. <span class="tag ok">✅</span></li>
+    </ol>
+    <h3>Secondary</h3>
+    <ul>
+      <li>Courses are slow, grammar-heavy and one-size-fits-all <span class="tag ok">✅</span></li>
+      <li>Duolingo is Brazilian Portuguese <span class="tag ok">✅</span></li>
+      <li>Private lessons are expensive <span class="tag weak">⚠️</span></li>
+    </ul>
+    <h3>Existing alternatives</h3>
+    <ul>
+      <li>Free state course (PLA)</li>
+      <li>Duolingo, Drops, LingoClip</li>
+      <li>Private teachers</li>
+      <li>ChatGPT and AI exercises</li>
+      <li>Friends, volleyball, dance, gym, neighbours</li>
+      <li>Series, podcasts, vlogs</li>
+      <li>Google Translate</li>
+    </ul>
+  </div>
+
+  <div class="box solution">
+    <h2>4 · Solution</h2>
+    <ol>
+      <li><strong>Situation missions</strong> (health centre, directions, café, shop, school meeting) with spoken rehearsal <span class="tag unk">❓</span></li>
+      <li><strong>Native European Portuguese audio</strong>, normal and slow, with word highlighting <span class="tag unk">❓</span></li>
+      <li><strong>Speak and get correction</strong> (AI, human reviewer, or hybrid) <span class="tag unk">❓</span></li>
+    </ol>
+  </div>
+
+  <div class="box metrics">
+    <h2>8 · Key Metrics</h2>
+    <ul>
+      <li>Problem: % of interviews with the same struggling moment (6/7 now)</li>
+      <li>Solution: test users who complete a speaking mission and return within 7 days</li>
+      <li>Revenue: pre-orders or paid pilots; % accepting a price above €0</li>
+      <li>Referral: introductions per user</li>
+    </ul>
+  </div>
+
+  <div class="box uvp">
+    <h2>3 · Unique Value Proposition</h2>
+    <p><strong>"Practise the Portuguese you'll actually hear in Portugal, out loud, with instant feedback, before the real conversation happens."</strong> <span class="tag unk">❓</span></p>
+    <h3>Alternatives to test</h3>
+    <ul>
+      <li>"Stop switching to English: rehearse real European Portuguese situations."</li>
+      <li>"Portugal-only Portuguese, not Brazilian."</li>
+    </ul>
+    <h3>High-level concept</h3>
+    <p>Duolingo's habit loop plus a patient local friend, aimed at speaking, for European Portuguese.</p>
+  </div>
+
+  <div class="box advantage">
+    <h2>9 · Unfair Advantage</h2>
+    <p>Not proven yet. Candidates <span class="tag unk">❓</span></p>
+    <ul>
+      <li>European Portuguese specificity</li>
+      <li>Interview-built, situation-based curriculum</li>
+      <li>Dual-native bridging (Hebrew/English to Portuguese)</li>
+    </ul>
+  </div>
+
+  <div class="box channels">
+    <h2>5 · Channels</h2>
+    <ul>
+      <li>Hebrew-speaking expat groups in Portugal (Facebook, WhatsApp) <span class="tag unk">❓</span></li>
+      <li>Free state-course classmates and teachers <span class="tag unk">❓</span></li>
+      <li>Referrals (Kenia offered; others no or not asked) <span class="tag weak">⚠️</span></li>
+      <li>The four "yes, come back" interviewees: first test group</li>
+    </ul>
+  </div>
+
+  <div class="box segments">
+    <h2>2 · Customer Segments</h2>
+    <p><strong>Adult expats living in Portugal, mainly Hebrew speakers, A2–B1,</strong> who must use Portuguese in daily life (health centre, school meetings, neighbours, work, officials). <span class="tag ok">✅</span></p>
+    <h3>Early adopters</h3>
+    <ul>
+      <li><strong>Tsofit (B1)</strong>: considering a private teacher, uses AI. Strongest.</li>
+      <li><strong>Ran</strong>: pays for teachers, apps and the course.</li>
+      <li><strong>Yigal (A2)</strong>: paid for private lessons, quit over price.</li>
+      <li>Tal and Kenia: partial fit.</li>
+      <li>Not a target: Yael (C1). Interview her about what worked.</li>
+    </ul>
+    <p style="font-size:.8rem;color:#777">Portuguese speakers learning English (Rafael's interviews) get a separate canvas.</p>
+  </div>
+
+  <div class="box cost">
+    <h2>7 · Cost Structure</h2>
+    <ul>
+      <li>European Portuguese native audio (recording or voice talent)</li>
+      <li>Speech and AI feedback costs, if used</li>
+      <li>Human reviewers, if used</li>
+      <li>Content production (lessons, caricatures, JSON/HTML pipeline)</li>
+      <li>Interviewing and community time</li>
+    </ul>
+  </div>
+
+  <div class="box revenue">
+    <h2>6 · Revenue Streams</h2>
+    <p>Not validated: the free state course anchors the price near zero. <span class="tag weak">⚠️</span></p>
+    <ul>
+      <li>Data points: Yigal about €60 a month before quitting; Ran's figure unclear in the transcript; Kenia €0 plus a €5 used book.</li>
+      <li>Hypotheses to test: monthly subscription, hybrid with a human reviewer at a higher price, one-off course <span class="tag unk">❓</span></li>
+    </ul>
+  </div>
+
+</div>
+
+<h2 class="section">Riskiest assumptions (test in this order)</h2>
+<table>
+  <tr><th>#</th><th>Assumption</th><th>Why it is risky</th></tr>
+  <tr><td>1</td><td>People will pay</td><td>The course is free and ChatGPT exists.</td></tr>
+  <tr><td>2</td><td>Feedback source (AI, human, hybrid)</td><td>Kenia and Tsofit lean toward humans.</td></tr>
+  <tr><td>3</td><td>English works as the bridge language for Hebrew speakers</td><td>Not asked in any interview.</td></tr>
+  <tr><td>4</td><td>Self-paced static lessons are the right format</td><td>Lesson 1 is a textbook-style formal dialogue, close to what interviewees complain about, and <code>audio</code> is <code>null</code>.</td></tr>
+</table>
+
+<h2 class="section">Next experiments</h2>
+<ol>
+  <li>Concierge test with the four "yes" interviewees: one mission with real audio and a feedback loop; measure use.</li>
+  <li>Paid pilot (for example 4 weeks at a stated price) to test willingness to pay.</li>
+  <li>Record real European Portuguese audio for Lesson 1 and fill in the <code>audio</code> fields before building more lessons.</li>
+  <li>Re-transcribe Ran and David; add Kenia, Ran and David to the spreadsheet with money and time answered.</li>
+  <li>Update this canvas after each round.</li>
+</ol>
+
+</body>
+</html>
